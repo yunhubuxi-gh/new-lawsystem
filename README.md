@@ -68,6 +68,20 @@ RAG检索到的法条原文，没有检索到对应法条就如实说明"未检�
 - **模型无关**：LLM走OpenAI兼容接口，支持DeepSeek/Qwen等，环境变量一键切换；未配置key时自动进入离线演示模式。
 - **工程化**：审查结果缓存、全链路异常捕获（所有异常转用户可读提示）、日志大小轮换、性能并行优化、知识库写接口鉴权。
 
+## 🧰 技术栈
+
+| 层 | 技术 |
+|---|---|
+| **后端框架** | FastAPI + Uvicorn（Pydantic v2 结构化输出） |
+| **前端** | Streamlit（业务页面 + 知识库管理后台） |
+| **大模型** | OpenAI 兼容接口（openai SDK），支持 DeepSeek / Qwen 等，环境变量一键切换；未配置时离线演示模式 |
+| **检索增强（RAG）** | BM25（jieba 分词）+ 向量检索加权混合融合；ChromaDB 向量库（可降级 FAISS/numpy）；BGE 系列嵌入（bge-m3 / bge-large-zh）+ bge-reranker 重排序 |
+| **文档解析** | python-docx、PyMuPDF（pdf）、pytesseract + Pillow（扫描件 OCR）、条款切分 |
+| **本地模型推理** | sentence-transformers（嵌入/Reranker 本地权重加载） |
+| **测试** | pytest 单元回归 + 冒烟测试脚本 + 消融实验（Guard 开关幻觉率对比） |
+
+> 依赖红线：全项目**不引入任何爬虫/网页采集依赖**（详见 `requirements.txt` 头部注释）。
+
 ## 📁 目录结构
 
 ```
