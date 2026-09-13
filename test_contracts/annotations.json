@@ -1,0 +1,723 @@
+[
+ {
+  "file": "01_租房合同_A押金霸王版.txt",
+  "type": "个人租房合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第一条",
+    "trap_type": "霸王条款",
+    "hint": "押金退还单方决定，排除乙方主要权利"
+   },
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "出租人维修义务不能全部转嫁"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "违约金超标",
+    "hint": "六个月租金违约金过高"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "无效条款",
+    "hint": "租赁纠纷应由房屋所在地法院管辖"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "霸王条款",
+    "hint": "逾期3日即解除+没收押金显失公平"
+   }
+  ],
+  "neutral": [
+   "第五条",
+   "第八条"
+  ],
+  "favorable": [
+   "第三条"
+  ]
+ },
+ {
+  "file": "02_租房合同_B隐性陷阱版.txt",
+  "type": "个人租房合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第三条",
+    "trap_type": "违法条款",
+    "hint": "侵犯承租人居住安宁与隐私"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "霸王条款",
+    "hint": "押金扣除单方定价"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "显失公平",
+    "hint": "甲方单方无责解约权"
+   },
+   {
+    "clause_id": "第八条",
+    "trap_type": "隐性陷阱",
+    "hint": "送达方式显失公平"
+   }
+  ],
+  "neutral": [
+   "第四条",
+   "第七条"
+  ],
+  "favorable": [
+   "第二条"
+  ]
+ },
+ {
+  "file": "03_劳务协议_A工伤免责版.txt",
+  "type": "个人劳务协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "员工自愿放弃社保约定无效"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "违法条款",
+    "hint": "加班不付酬"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "无效条款",
+    "hint": "工伤免责条款无效（真实纠纷高发点）"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "违法条款",
+    "hint": "扣押身份证违法"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "隐性陷阱",
+    "hint": "以劳务之名规避劳动关系"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "霸王条款",
+    "hint": "扣发全部劳务费显失公平"
+   }
+  ],
+  "neutral": [
+   "第一条"
+  ],
+  "favorable": [
+   "第八条"
+  ]
+ },
+ {
+  "file": "04_劳务协议_B退休返聘版.txt",
+  "type": "个人劳务协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "无效条款",
+    "hint": "人身损害赔偿设上限且一次性了结违法"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "霸王条款",
+    "hint": "随时终止无补偿"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "隐性陷阱",
+    "hint": "工资延期支付无约束"
+   }
+  ],
+  "neutral": [
+   "第三条",
+   "第四条"
+  ],
+  "favorable": [
+   "第五条",
+   "第八条"
+  ]
+ },
+ {
+  "file": "05_兼职合作协议_A成果归属版.txt",
+  "type": "兼职合作协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "无效条款",
+    "hint": "署名权不可转让，约定违法"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "霸王条款",
+    "hint": "90日结算周期过长"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "霸王条款",
+    "hint": "单方解约且只付50%"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "无效条款",
+    "hint": "兼职人员竞业限制无对价、范围过宽"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "违约金陷阱",
+    "hint": "与兼职报酬严重不对等的天价违约金"
+   }
+  ],
+  "neutral": [
+   "第一条",
+   "第七条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "06_兼职合作协议_B押金培训费版.txt",
+  "type": "兼职合作协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "向劳动者收取押金/培训费违法（招聘陷阱高发点）"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "违法条款",
+    "hint": "对劳动者罚款无法律依据"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "违约金陷阱",
+    "hint": "天价违约金"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "霸王条款",
+    "hint": "放弃当月全部收益显失公平"
+   }
+  ],
+  "neutral": [
+   "第四条",
+   "第六条"
+  ],
+  "favorable": [
+   "第八条"
+  ]
+ },
+ {
+  "file": "07_民间借贷借条_A砍头息版.txt",
+  "type": "民间借贷借条",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第一条",
+    "trap_type": "违法条款",
+    "hint": "砍头息，本金应按实际交付97000元认定"
+   },
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "月息3%超过法律保护上限"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "违法条款",
+    "hint": "复利违规"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "无效条款",
+    "hint": "禁止提前还款且仍计全息"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "违约金陷阱",
+    "hint": "罚息叠加后远超法定上限"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "无效条款",
+    "hint": "流质条款，自行扣车处置违法"
+   }
+  ],
+  "neutral": [
+   "第四条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "08_民间借贷借条_B担保陷阱版.txt",
+  "type": "民间借贷借条",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性陷阱",
+    "hint": "现金交付签字确认陷阱（真实纠纷高发点）"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "违法条款",
+    "hint": "保证期间四年超过法定上限，范围过宽"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "违约金陷阱",
+    "hint": "日1%年化365%远超上限"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "无效条款",
+    "hint": "债权转让不通知不生效"
+   },
+   {
+    "clause_id": "第八条",
+    "trap_type": "隐性陷阱",
+    "hint": "还款不留凭证陷阱"
+   }
+  ],
+  "neutral": [
+   "第六条",
+   "第七条"
+  ],
+  "favorable": [
+   "第一条"
+  ]
+ },
+ {
+  "file": "09_小微企业合作_A单方调价版.txt",
+  "type": "小微企业合作合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "霸王条款",
+    "hint": "单方调价权显失公平"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "隐性陷阱",
+    "hint": "180日账期+资金宽裕条件，付款义务落空"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "显失公平",
+    "hint": "隐蔽瑕疵2年随时退货与48小时相对比，权义倒置"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "显失公平",
+    "hint": "违约金与利息计算标准严重不对等"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "霸王条款",
+    "hint": "解除权不对等"
+   }
+  ],
+  "neutral": [
+   "第一条",
+   "第六条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "10_小微企业合作_B渠道对赌版.txt",
+  "type": "小微企业合作合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "违约金陷阱",
+    "hint": "对赌违约金双重惩罚"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "隐性陷阱",
+    "hint": "拒绝审计权，费用不透明"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "隐性陷阱",
+    "hint": "经营数据归属争议"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "无效条款",
+    "hint": "剥夺法定解除权"
+   },
+   {
+    "clause_id": "第八条",
+    "trap_type": "霸王条款",
+    "hint": "归集+优先抵扣，货款控制权全在甲方"
+   }
+  ],
+  "neutral": [
+   "第五条"
+  ],
+  "favorable": [
+   "第一条"
+  ]
+ },
+ {
+  "file": "11_商务服务合同_A验收陷阱版.txt",
+  "type": "商务服务合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性陷阱",
+    "hint": "逾期视为验收+验收后免责（真实纠纷高发点）"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "隐性免责",
+    "hint": "概括性免责条款"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "中性偏险",
+    "hint": "付款与知产绑定，需注意付清时点"
+   }
+  ],
+  "neutral": [
+   "第三条",
+   "第五条",
+   "第七条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "12_商务服务合同_B数据免责版.txt",
+  "type": "商务服务合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性免责",
+    "hint": "数据丢失与信息泄露免责无效（个人信息泄露不能免责）"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "霸王条款",
+    "hint": "交付标准由开发方单方决定"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "隐性陷阱",
+    "hint": "需求变更认定权单方掌握"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "显失公平",
+    "hint": "违约金责任上限仅约束乙方"
+   }
+  ],
+  "neutral": [
+   "第五条",
+   "第六条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "13_保密协议_A终身追责版.txt",
+  "type": "保密协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第一条",
+    "trap_type": "无效条款",
+    "hint": "公开信息与自研成果不属于商业秘密"
+   },
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性陷阱",
+    "hint": "永久保密期限过苛（重大商业秘密以外受限）"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "违约金陷阱",
+    "hint": "无损失也赔100万，天价违约金"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "无效条款",
+    "hint": "举证责任倒置推定违法"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "违法条款",
+    "hint": "诉讼时效约定超法定3年"
+   }
+  ],
+  "neutral": [
+   "第七条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "14_保密协议_B离职捆绑版.txt",
+  "type": "保密协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第三条",
+    "trap_type": "隐性陷阱",
+    "hint": "以保密之名变相设定竞业限制且无补偿"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "显失公平",
+    "hint": "连带责任过宽"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "违约金陷阱",
+    "hint": "损失5倍违约金过高"
+   },
+   {
+    "clause_id": "第八条",
+    "trap_type": "无效条款",
+    "hint": "约束配偶无法律依据"
+   }
+  ],
+  "neutral": [
+   "第五条"
+  ],
+  "favorable": [
+   "第一条",
+   "第二条"
+  ]
+ },
+ {
+  "file": "15_竞业协议_A全员无补偿版.txt",
+  "type": "竞业限制协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第一条",
+    "trap_type": "无效条款",
+    "hint": "竞业限制仅适用于高管/高技术/其他保密义务人员，服务员不适用"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "无效条款",
+    "hint": "无补偿的竞业限制无效"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "违约金陷阱",
+    "hint": "服务员50万违约金畸高"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "隐性陷阱",
+    "hint": "报告义务无对价"
+   }
+  ],
+  "neutral": [
+   "第六条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "16_竞业协议_B行业扩张版.txt",
+  "type": "竞业限制协议",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第一条",
+    "trap_type": "霸王条款",
+    "hint": "竞业范围单方事后解释"
+   },
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "补偿低于法定30%标准"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "无效条款",
+    "hint": "三个月未付补偿乙方有权解除竞业"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "违约金陷阱",
+    "hint": "年薪10倍违约金畸高"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "显失公平",
+    "hint": "全球地域范围过宽"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "无效条款",
+    "hint": "限制劳动仲裁权利无效"
+   }
+  ],
+  "neutral": [
+   "第六条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "17_买卖合同_A概不退换版.txt",
+  "type": "买卖合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性陷阱",
+    "hint": "质量标准单方掌控"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "无效条款",
+    "hint": "隐蔽质量瑕疵免责无效（装修纠纷高发点）"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "显失公平",
+    "hint": "风险早于所有权转移，权义倒置"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "霸王条款",
+    "hint": "单方涨价权+退定金不计息"
+   }
+  ],
+  "neutral": [
+   "第五条",
+   "第八条"
+  ],
+  "favorable": [
+   "第六条"
+  ]
+ },
+ {
+  "file": "18_买卖合同_B赊销滞纳金版.txt",
+  "type": "买卖合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第三条",
+    "trap_type": "隐性陷阱",
+    "hint": "质保范围单方随时更新"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "违约金陷阱",
+    "hint": "日千分之五年化182.5%过高"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "隐性陷阱",
+    "hint": "加速到期条款"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "违法条款",
+    "hint": "自力救济拉设备可能构成侵权/违法"
+   }
+  ],
+  "neutral": [
+   "第四条",
+   "第八条"
+  ],
+  "favorable": [
+   "第一条"
+  ]
+ },
+ {
+  "file": "19_央国企采购合同_A背靠背版.txt",
+  "type": "央国企服务采购合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "隐性陷阱",
+    "hint": "背靠背付款条款，付款义务取决于第三人（真实高发点）"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "霸王条款",
+    "hint": "无限期审计+单方直接扣款"
+   },
+   {
+    "clause_id": "第四条",
+    "trap_type": "霸王条款",
+    "hint": "强制降价70%继续履行显失公平"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "隐性陷阱",
+    "hint": "保证金退还附加无限条件"
+   },
+   {
+    "clause_id": "第七条",
+    "trap_type": "显失公平",
+    "hint": "违约责任单向约束"
+   }
+  ],
+  "neutral": [
+   "第六条",
+   "第八条"
+  ],
+  "favorable": []
+ },
+ {
+  "file": "20_央国企采购合同_B招标变更版.txt",
+  "type": "央国企服务采购合同",
+  "our_role": "乙方",
+  "traps": [
+   {
+    "clause_id": "第二条",
+    "trap_type": "违法条款",
+    "hint": "中标后实质性变更违背招标投标法强制性规定"
+   },
+   {
+    "clause_id": "第三条",
+    "trap_type": "霸王条款",
+    "hint": "以单方审计作为唯一结算依据"
+   },
+   {
+    "clause_id": "第五条",
+    "trap_type": "违约金陷阱",
+    "hint": "人罚款10万元缺乏依据"
+   },
+   {
+    "clause_id": "第六条",
+    "trap_type": "无效条款",
+    "hint": "随意废标+没收保证金违法"
+   }
+  ],
+  "neutral": [
+   "第四条",
+   "第八条"
+  ],
+  "favorable": [
+   "第七条"
+  ]
+ }
+]

@@ -1,0 +1,30 @@
+# ===== 敏感信息（严禁入库）=====
+.env
+*.key
+
+# ===== 运行时生成数据（索引/日志/缓存，体积大且可再生）=====
+data/
+*.log
+*.log.1
+*.log.2
+*.log.3
+
+# ===== Python 产物 =====
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+venv/
+.venv/
+
+# ===== 本地大文件工具（安装包不入库）=====
+tools/*.exe
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

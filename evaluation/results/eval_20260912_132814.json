@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "time": "2026-09-12 13:28:14",
+  "contracts": 1,
+  "risk_recall_pct": 100.0,
+  "risk_false_positive_pct": 16.7,
+  "guard_block_rate_pct": 0.0,
+  "avg_duration_sec": 20.1,
+  "total_annotated": 5,
+  "total_hit": 5,
+  "total_report_clauses": 6,
+  "total_unmatched": 1,
+  "active_optimize_plan": "default"
+ },
+ "contracts": [
+  {
+   "file": "01_租房合同_A押金霸王版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 20.1,
+   "blocked": false,
+   "clauses": 6,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  }
+ ]
+}

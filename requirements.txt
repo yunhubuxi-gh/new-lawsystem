@@ -1,0 +1,47 @@
+# ================================================================
+# ⛔ 永久安全禁令（全项目强制生效 · 不可绕过 · 不可忽略）
+# 禁止使用程序自动抓取政府官网法条。本项目法律素材来源仅限本地开源数据集
+# 或人工复制保存的本地文档。
+#
+# 依赖红线（后续任何时候都不允许打破）：
+#   ❌ 禁止引入任何爬虫/网页采集/自动化抓取依赖，包括但不限于
+#      requests、httpx、aiohttp、urllib3、beautifulsoup4、lxml(抓取用途)、
+#      scrapy、selenium、playwright、pyppeteer、mechanize、robobrowser、
+#      tornado(采集用途)、grequests、httplib2、cloudscraper、curl_cffi 等；
+#   ❌ 禁止引入任何用于批量/并发访问网站、爆破、自动翻页、IP轮换、
+#      代理池轮换的依赖；
+#   ✅ 库内所有依赖仅服务于：FastAPI后端、Streamlit前端、文档解析、
+#      本地向量检索（ChromaDB/FAISS/BM25/numpy）与本地模型推理；
+#   ✅ 法律文本只能由管理员在知识库管理页面上传本地文件入库，
+#      项目不存在、也不得新增任何后台自动联网拉取法条的逻辑。
+# ================================================================
+
+# 核心运行依赖（最小集：仅这些即可离线跑通Demo）
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.35
+pydantic>=2.6
+python-multipart>=0.0.9
+python-docx>=1.1
+PyMuPDF>=1.24
+# .env 加载（config.py 启动即依赖）
+python-dotenv>=1.0
+# LLM 外接API客户端（仅调用用户自配的 OpenAI 兼容 API，如 DeepSeek/Qwen；
+# 豁免依赖红线：它不用于、也不允许用于任何网页/法条采集）
+openai>=1.30
+# 自测回归（scripts/selftest_contract_review.py、run_demo.py 之外的 pytest 用例）
+pytest>=8.0
+
+# RAG 增强依赖（可选；未安装时自动降级：faiss→numpy、rank_bm25→词频、bge-m3→哈希伪向量）
+rank_bm25>=1.2.2
+faiss-cpu>=1.8 ; platform_system != "Windows" or python_version < "3.13"
+sentence-transformers>=2.7
+numpy>=1.26
+
+# 知识库管理依赖（新增；未安装 chromadb 时自动降级复用原 FAISS/numpy 向量路径，业务不受影响）
+chromadb>=0.5.0
+jieba>=0.42.1
+
+# 文档增强依赖（可选；扫描件OCR）
+pytesseract>=0.3.10
+Pillow>=10.0

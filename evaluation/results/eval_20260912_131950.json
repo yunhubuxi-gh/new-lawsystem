@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "time": "2026-09-12 13:19:50",
+  "contracts": 2,
+  "risk_recall_pct": 100.0,
+  "risk_false_positive_pct": 33.3,
+  "guard_block_rate_pct": 0.0,
+  "avg_duration_sec": 17.0,
+  "total_annotated": 9,
+  "total_hit": 9,
+  "total_report_clauses": 15,
+  "total_unmatched": 5,
+  "active_optimize_plan": "p02_test"
+ },
+ "contracts": [
+  {
+   "file": "01_租房合同_A押金霸王版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 20.1,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "02_租房合同_B隐性陷阱版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 13.9,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  }
+ ]
+}

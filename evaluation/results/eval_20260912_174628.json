@@ -1,0 +1,227 @@
+{
+ "summary": {
+  "time": "2026-09-12 17:46:28",
+  "contracts": 21,
+  "risk_recall_pct": 100.0,
+  "risk_false_positive_pct": 36.0,
+  "guard_block_rate_pct": 0.0,
+  "avg_duration_sec": 39.2,
+  "total_annotated": 91,
+  "total_hit": 91,
+  "total_report_clauses": 150,
+  "total_unmatched": 54,
+  "active_optimize_plan": "p0x2_test"
+ },
+ "contracts": [
+  {
+   "file": "01_租房合同_A押金霸王版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 14.4,
+   "blocked": false,
+   "clauses": 6,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  },
+  {
+   "file": "02_租房合同_B隐性陷阱版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 20.3,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  },
+  {
+   "file": "03_劳务协议_A工伤免责版.txt",
+   "annotated_traps": 6,
+   "duration_sec": 24.7,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 6,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  },
+  {
+   "file": "04_劳务协议_B退休返聘版.txt",
+   "annotated_traps": 3,
+   "duration_sec": 26.6,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 3,
+   "traps_missed": [],
+   "unmatched_clauses": 4
+  },
+  {
+   "file": "05_兼职合作协议_A成果归属版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 51.7,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "06_兼职合作协议_B押金培训费版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 51.0,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  },
+  {
+   "file": "07_民间借贷借条_A砍头息版.txt",
+   "annotated_traps": 6,
+   "duration_sec": 21.6,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 6,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  },
+  {
+   "file": "08_民间借贷借条_B担保陷阱版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 34.9,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "09_小微企业合作_A单方调价版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 49.9,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  },
+  {
+   "file": "10_小微企业合作_B渠道对赌版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 53.0,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "11_商务服务合同_A验收陷阱版.txt",
+   "annotated_traps": 3,
+   "duration_sec": 56.1,
+   "blocked": false,
+   "clauses": 6,
+   "trap_hits": 3,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  },
+  {
+   "file": "12_商务服务合同_B数据免责版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 55.9,
+   "blocked": false,
+   "clauses": 5,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 1
+  },
+  {
+   "file": "13_保密协议_A终身追责版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 24.6,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  },
+  {
+   "file": "14_保密协议_B离职捆绑版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 54.2,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 4
+  },
+  {
+   "file": "15_竞业协议_A全员无补偿版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 25.7,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 4
+  },
+  {
+   "file": "16_竞业协议_B行业扩张版.txt",
+   "annotated_traps": 6,
+   "duration_sec": 25.9,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 6,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "17_买卖合同_A概不退换版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 57.2,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 3
+  },
+  {
+   "file": "18_买卖合同_B赊销滞纳金版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 58.6,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "19_央国企采购合同_A背靠背版.txt",
+   "annotated_traps": 5,
+   "duration_sec": 60.2,
+   "blocked": false,
+   "clauses": 7,
+   "trap_hits": 5,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "20_央国企采购合同_B招标变更版.txt",
+   "annotated_traps": 4,
+   "duration_sec": 24.4,
+   "blocked": false,
+   "clauses": 6,
+   "trap_hits": 4,
+   "traps_missed": [],
+   "unmatched_clauses": 2
+  },
+  {
+   "file": "自测_租房合同_8处风险.txt",
+   "annotated_traps": 0,
+   "duration_sec": 31.6,
+   "blocked": false,
+   "clauses": 8,
+   "trap_hits": 0,
+   "traps_missed": [],
+   "unmatched_clauses": 8
+  }
+ ]
+}

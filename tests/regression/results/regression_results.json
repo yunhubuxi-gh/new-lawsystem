@@ -1,0 +1,112 @@
+{
+  "time": "2026-09-13 15:02:15",
+  "limit": 0,
+  "mode_a": {
+    "stdout_tail": "华人民共和国民法典第三百三十六条 score=0.5470 承包期内发包人不得调整承包地。\n因自然灾害严重毁损承包地等特殊情形，需要…\n[第一轮过滤后法条] 38条\n[最终法条集合] 共38条：第九百六十九条、第九百七十七条、第九百七十六条、第九百七十八条、第九百七十一条、第九百六十七条、第五百八十五条、第五百八十八条、第五百九十一条、第七百一十九条、第五百八十四条、第六百五十四条、第五百六十五条、第五百六十六条、第七百五十五条、第九百三十三条、第五百六十二条、第五百六十四条、第四百九十七条、第四百九十八条、第四百九十六条、第二十六条、第五百零七条、第一百五十五条、第八百六十八条、第八百七十一条、第五百五十八条、第八百六十九条、第五百零九条、第一千零三十九条、第一百五十七条、第一千零六十条、第一百五十六条、第一百八十三条、第一百七十条、第五百零五条、第一百七十八条、第三百三十六条\n[送审前过滤] 原始38条 → 文本去重后38条（去重0条）→ 上下文预算12000字截断后38条（法条文本约5071字）\n[分段] 合同345字符 → 1段：全文(345字)\n[2026-09-13 15:01:06] [PostGuard] 第3次校验 ❌拦截｜RAG法条37条｜法律依据段引用条号['第一百七十八条', '第五百五十八条', '第五百八十五条', '第五百零九条', '第五百零六条', '第四百九十七条', '第四百九十八条']\n    [第1层驳回·unverified] legal_basis｜引用法条编号第五百零六条不在本次RAG返回片段中（超出检索证据池，无法核验）｜第五百零六条\n[后置Guard降级放行] 仅软性引用问题，已标注仅供参考，不终止审查\n[缓存写入] 4455f20d1bf4283058bb55a219b72d1f 已缓存本次审查报告（TTL 24小时）\n",
+    "returncode": 3221225477,
+    "stdout_log": "C:\\Users\\33312\\Desktop\\新项目3\\legal-agent-system\\tests\\regression\\results\\run_eval_stdout.log",
+    "error": "run_eval 未生成结果文件"
+  },
+  "baseline_compare": [],
+  "mode_b": [
+    {
+      "case_id": "RB01_wage_injury",
+      "desc": "复杂劳动案情：欠薪+未签合同+工伤未赔",
+      "http_status": 200,
+      "checks": {
+        "http_200": true,
+        "mode_B": true,
+        "case_summary_nonempty": true,
+        "evidence_checklist>=1": true,
+        "action_route>=3": true,
+        "route_steps_ordered": true,
+        "route_has_channel": true,
+        "route_materials_present": true,
+        "public_resources_mentioned": true,
+        "guard_passed": true
+      },
+      "action_route_names": [
+        "与家具厂协商",
+        "向劳动保障监察投诉",
+        "申请工伤认定",
+        "申请劳动仲裁",
+        "向法院提起诉讼"
+      ],
+      "n_evidence_items": 6,
+      "public_resources": [
+        "劳动保障监察热线12333",
+        "12348热线",
+        "当地劳动人事争议仲裁委员会",
+        "法律援助中心"
+      ],
+      "duration_sec": 37.5,
+      "verdict": "PASS",
+      "verdict_note": "全部校验通过"
+    },
+    {
+      "case_id": "RB02_resign_noncompete",
+      "desc": "复杂劳动案情：离职被扣提成+竞业限制无补偿",
+      "http_status": 200,
+      "checks": {
+        "http_200": true,
+        "mode_B": true,
+        "case_summary_nonempty": true,
+        "evidence_checklist>=1": true,
+        "action_route>=3": true,
+        "route_steps_ordered": true,
+        "route_has_channel": true,
+        "route_materials_present": true,
+        "public_resources_mentioned": true,
+        "guard_passed": true
+      },
+      "action_route_names": [
+        "协商",
+        "劳动监察投诉",
+        "劳动仲裁",
+        "诉讼"
+      ],
+      "n_evidence_items": 8,
+      "public_resources": [
+        "劳动保障监察热线12333",
+        "12348热线",
+        "当地劳动人事争议仲裁委员会",
+        "法律援助中心"
+      ],
+      "duration_sec": 13.3,
+      "verdict": "PASS",
+      "verdict_note": "全部校验通过"
+    },
+    {
+      "case_id": "RB03_renovation_deposit",
+      "desc": "复杂民事案情：装修停工+定金+恶意增项",
+      "http_status": 200,
+      "checks": {
+        "http_200": true,
+        "mode_B": true,
+        "case_summary_nonempty": true,
+        "evidence_checklist>=1": true,
+        "action_route>=3": true,
+        "route_steps_ordered": true,
+        "route_has_channel": true,
+        "route_materials_present": true,
+        "public_resources_mentioned": true,
+        "guard_passed": true
+      },
+      "action_route_names": [
+        "协商",
+        "调解",
+        "投诉",
+        "仲裁或诉讼"
+      ],
+      "n_evidence_items": 7,
+      "public_resources": [
+        "法律援助中心",
+        "12348热线",
+        "人民调解委员会"
+      ],
+      "duration_sec": 15.0,
+      "verdict": "PASS",
+      "verdict_note": "全部校验通过"
+    }
+  ]
+}

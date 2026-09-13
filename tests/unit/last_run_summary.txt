@@ -1,0 +1,14 @@
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.10.4-final-0 _______________
+
+Name                              Stmts   Miss  Cover
+-----------------------------------------------------
+api\main.py                         165     97    41%
+legal_rag\chunking.py               141      3    98%
+legal_rag\retriever.py              446    308    31%
+legal_rag\source_format.py            5      0   100%
+multi_agents\contract_review.py     673    516    23%
+multi_agents\query_rewriter.py       35      2    94%
+-----------------------------------------------------
+TOTAL                              1465    926    37%
+110 passed, 1 xfailed, 1 warning in 2.93s
