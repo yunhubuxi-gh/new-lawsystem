@@ -28,3 +28,20 @@ tools/*.exe
 .vscode/
 Thumbs.db
 .DS_Store
+
+# ===== 前端依赖与构建产物（node_modules 约 128MB）=====
+node_modules/
+frontend-vue/dist/
+frontend-vue/.vite/
+
+# ===== 临时依赖包与校验目录 =====
+.deps_tmp/
+.verify_tmp/
+
+# ---- 毕业设计改造：后端 ----
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.coverage
+logs/

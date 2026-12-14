@@ -127,7 +127,10 @@ class LegalRAG:
             self._vectors = mat
         except Exception:
             import numpy as np
-            self._vectors = np.array(vecs, dtype="float32") if vecs else None
+            # 【缺陷修复】vecs 可能是 numpy 数组（命中增量缓存时），原先的 `if vecs`
+            # 会触发 "truth value of an array is ambiguous" 而中断入库；
+            # 改为显式判断长度，列表与 ndarray 均适用。
+            self._vectors = np.array(vecs, dtype="float32") if (vecs is not None and len(vecs)) else None
             self._faiss = None
         # 【新增】写入 ChromaDB 向量库（失败不影响原路径）
         # 【缺陷修复】原写法为 `if self.chroma.available and chunks:`，当 chunks 为空
@@ -298,12 +301,33 @@ class LegalRAG:
         except Exception:
             return False
 
+    def _vector_cache_sig_ok(self) -> bool:
+        """校验 law_vector_cache.meta.json 的嵌入配置签名是否与当前一致。
+
+        背景：向量快照（law_vectors.npy / 指纹文件）与增量嵌入缓存
+        （law_vector_cache.npy / meta）是两条独立写入路径，中断时可能只写了其中一条。
+        复用前同时核对两者签名，避免「指纹说 ok、向量却是旧模型」的错配。
+        文件缺失、JSON 损坏、sig 不一致一律返回 False（走重建，宁慢勿错）。
+        """
+        try:
+            meta_path = config.BASE_DIR / "data" / "law_vector_cache.meta.json"
+            if not meta_path.exists():
+                return False
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            current = (
+                f"{config.EMBEDDING_MODEL}|{config.EMBED_DIM}|"
+                f"{getattr(self.embedder, 'backend', '?')}"
+            )
+            return meta.get("sig") == current
+        except Exception:
+            return False
+
     def _try_reuse_persisted_vectors(self, chunks: List[LawChunk]):
         """校验指纹一致后复用已持久化向量；任何条件不满足返回None（走原重建路径）。
         向量来源两级：①向量快照文件 law_vectors.npy（无文件锁，优先）；
         ②ChromaDB 已持久化向量（可能被其它运行中进程锁住，失败自动跳过）。
-        一致性校验：①指纹文件匹配（法条内容+嵌入配置未变）；②向量条数/维度与法条库一致；
-        （chroma来源额外校验）③条数一致 ④chunk_id集合完全一致。"""
+        一致性校验：①指纹文件匹配（法条内容+嵌入配置未变）；②增量缓存签名匹配（双写路径一致）；
+        ③向量条数/维度与法条库一致；（chroma来源额外校验）④条数一致 ⑤chunk_id集合完全一致。"""
         try:
             if not chunks:
                 return None
@@ -312,6 +336,8 @@ class LegalRAG:
                 return None
             saved = json.loads(fp_path.read_text(encoding="utf-8")).get("fingerprint", "")
             if not saved or saved != self._chunks_fingerprint(chunks):
+                return None
+            if not self._vector_cache_sig_ok():
                 return None
             import numpy as np
             # 来源①：向量快照文件（优先，无跨进程锁问题）
@@ -403,6 +429,15 @@ class LegalRAG:
                              "或执行 scripts/import_laws.py）",
             )
         top_k = top_k or config.HYBRID_TOP_K
+
+        # 【检索优化】口语提问 → 法言法语扩展 + 领域识别。
+        # 原句保留在扩展串里，向量路语义不受影响；扩展词只补术语，不替换原意。
+        # config.QUERY_EXPAND=0 可完全回退改造前行为（便于论文做消融对比）。
+        search_query, domains = query, set()
+        if getattr(config, "QUERY_EXPAND", False):
+            from legal_rag.query_expand import expand_query
+            search_query, domains = expand_query(query)
+
         allow = None
         if agent_domain:
             # 域间放行矩阵：劳动域兼容民事域（劳动合同纠纷同时适用民法典）；
@@ -417,11 +452,11 @@ class LegalRAG:
         # 外层批量检索步骤归"RAG检索"，避免同一耗时在聚合中重复计数）
         from multi_agents import performance as _perf
         with _perf.step("RAG·BM25关键词检索", "rag_sub", {"query": query[:24]}):
-            bm25_res = self._search_bm25(query, top_k, allow)
+            bm25_res = self._search_bm25(search_query, top_k, allow)
         with _perf.step("RAG·向量检索", "rag_sub", {"backend": self.vector_backend()}):
-            vec_res = self._search_vector(query, top_k, allow)   # 【改造】优先Chroma，降级原FAISS/numpy
+            vec_res = self._search_vector(search_query, top_k, allow)   # 【改造】优先Chroma，降级原FAISS/numpy
         with _perf.step("RAG·加权分数融合", "rag_sub"):
-            merged = self._fuse(query, bm25_res, vec_res, top_k)  # 【改造】加权分数融合（强化BM25关键词）
+            merged = self._fuse(search_query, bm25_res, vec_res, top_k, domains)  # 【改造】加权分数融合（强化BM25关键词）
         with _perf.step("RAG·Rerank重排序", "rag_sub"):
             reranked = self._rerank(query, merged)
         picked = reranked[: config.RERANK_TOP_K]
@@ -508,7 +543,7 @@ class LegalRAG:
         pairs = pairs[:top_k]
         return [i for i, _ in pairs], [s for _, s in pairs]
 
-    def _fuse(self, query: str, bm25_res, vec_res, top_k: int):
+    def _fuse(self, query: str, bm25_res, vec_res, top_k: int, domains=None):
         """
         【改造】加权分数融合（替代纯RRF，修复"关键词明明命中却排不进前列"）
 
@@ -561,6 +596,12 @@ class LegalRAG:
                 s += 1.5
             if s < config.MIN_FUSED_SCORE:
                 continue
+            # 领域偏置：同领域法条乘性加分。用加分而非硬过滤，跨领域提问不会漏召回。
+            if domains:
+                from legal_rag.query_expand import domain_bonus
+                s *= domain_bonus(getattr(self.chunks[i], "law_name", ""),
+                                  getattr(self.chunks[i], "chapter", ""), domains,
+                                  getattr(config, "DOMAIN_BONUS", 1.35))
             # 【P1-1】已被新版本替代/废止的旧版本法条降权，优先返回现行有效版本
             if (self.chunks[i].metadata.get("status") or "现行有效") != "现行有效":
                 s *= config.LAW_STALE_PENALTY

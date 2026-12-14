@@ -1,0 +1,9 @@
+﻿group,contract_id,category,risk_clauses,clauses_with_ev,coverage,ev_total,ev_ok,ev_missing,traceable_rate
+ON,C01,买卖,7,7,1.0,9,9,0,1.0
+ON,C04,租赁,9,9,1.0,12,12,0,1.0
+ON,C07,劳动,13,13,1.0,13,13,0,1.0
+ON,C10,借款,7,7,1.0,7,7,0,1.0
+OFF,C01,买卖,9,9,1.0,11,11,0,1.0
+OFF,C04,租赁,8,8,1.0,11,11,0,1.0
+OFF,C07,劳动,13,13,1.0,13,13,0,1.0
+OFF,C10,借款,7,7,1.0,7,7,0,1.0

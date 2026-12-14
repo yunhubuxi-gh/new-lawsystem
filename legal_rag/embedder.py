@@ -36,7 +36,7 @@ class Embedder:
                 self._model = SentenceTransformer(config.EMBEDDING_MODEL, local_files_only=True)
             except TypeError:  # 旧版本不支持该参数，前面已校验过本地缓存存在
                 self._model = SentenceTransformer(config.EMBEDDING_MODEL)
-            self.backend = "bge-large-zh"  # 与 config.EMBEDDING_MODEL 对应的本地缓存模型
+            self.backend = config.EMBEDDING_MODEL.rsplit("/", 1)[-1]  # 实际加载的本地模型名
         except Exception:
             # 未安装 sentence-transformers 或本地无模型权重时降级为哈希伪向量
             self._model = None

@@ -50,6 +50,33 @@ CATEGORY_AGENT_MAP = {
     "行政": {"agent": "admin_compliance_agent", "tags": ["行政合规", "企业合规"]},
     "国企合规": {"agent": "admin_compliance_agent", "tags": ["企业合规"]},
     "其他": {"agent": "router", "tags": ["普法问答"]},
+    # ---- 【新增·2026-12-08】通用 / 特殊行业分类 ----
+    # 说明：合同审查检索按 domain 硬过滤（contract_review 只走 civil_agent / labor_agent），
+    #       为确保这些法规能被合同条款检索命中，统一挂 civil_agent。
+    "合同交易": {"agent": "civil_agent", "tags": ["合同审查", "民事纠纷"]},
+    "市场主体": {"agent": "civil_agent", "tags": ["合同审查", "主体资格"]},
+    "中小企业专项": {"agent": "civil_agent", "tags": ["合同审查", "企业合规"]},
+    "竞争与消费": {"agent": "civil_agent", "tags": ["合同审查", "企业合规"]},
+    "数据与网络": {"agent": "civil_agent", "tags": ["合同审查", "企业合规"]},
+    "财税票据": {"agent": "civil_agent", "tags": ["合同审查", "企业合规"]},
+    "安全环保": {"agent": "civil_agent", "tags": ["合同审查", "企业合规"]},
+    "程序救济": {"agent": "civil_agent", "tags": ["合同审查", "民事纠纷"]},
+    "行业-建筑施工": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-食品餐饮": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-医药器械": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-物流运输": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-危化特种设备": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-互联网软件": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-教育培训": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-房地产物业": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-人力派遣": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-金融类金融": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-进出口": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-广告传媒": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-农资": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-旅游": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-能源": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
+    "行业-烟草": {"agent": "civil_agent", "tags": ["合同审查", "行业专项"]},
 }
 
 # 【新增】知识库管理页面「分类标签」下拉框的选项（管理员上传时选用）

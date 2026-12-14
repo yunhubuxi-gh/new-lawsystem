@@ -504,6 +504,11 @@ if mode == "A":
     _hist_options = [_hist_default] + [
         f"{e['time']}｜{e['doc_name']}｜我方:{e['our_role']}｜风险{e['risks_total']}处"
         f"｜评级{e['grade'] or '-'}" for e in _hist_entries]
+    # 审查成功后需把"回看历史"下拉重置回默认项：不能在 selectbox 实例化后再写
+    # st.session_state["hist_sel"]（会抛 StreamlitAPIException），改用标志位在 widget
+    # 创建前先清掉旧值，让它以 options[0] 作为初始值重新初始化。
+    if st.session_state.pop("_reset_hist_to_default", False):
+        st.session_state.pop("hist_sel", None)
     _hist_sel = st.selectbox("🕘 回看历史审查记录", _hist_options, key="hist_sel",
                              help="选择一条历史记录即可回看当时的完整审查报告（证据/诊断/导出功能均可用）")
     if _hist_sel != _hist_default and _hist_sel != st.session_state.get("_hist_applied"):
@@ -648,7 +653,7 @@ if mode == "A":
                 perf=out.perf)
             if _saved:
                 st.session_state["_hist_applied"] = _hist_default
-                st.session_state["hist_sel"] = _hist_default
+                st.session_state["_reset_hist_to_default"] = True
                 st.toast("已存入历史审查记录 🕘", icon="🕘")
 
     if st.session_state.get("review_out") is not None:

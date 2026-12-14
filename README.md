@@ -1,10 +1,10 @@
-# 多-Agent 法律辅助系统（面向非法律专业人士）
+# 基于 Python 的中小企业合同智能审查系统
 
-> ⚠️ **本原型不能替代执业律师法律意见，不构成正式法律建议。**
+> ⚠️ **本系统不能替代执业律师法律意见，不构成正式法律建议。**
 
-面向国内普通民众、个体户、小微企业、私企、央国企非法务岗位人员的多Agent法律辅助系统完整工程原型。
-服务非专业人士，降低普通人获取法律帮助的门槛；**严禁AI凭空编造法律条文**——所有法律结论必须来自
-RAG检索到的法条原文，没有检索到对应法条就如实说明"未检索到相关法条依据"，每一条建议都附带法条出处原文片段。
+面向中小企业与非法律专业人士的合同智能审查系统。上传合同后，系统按条款识别风险、附法条原文依据并给出大白话修改建议；同时提供法律咨询、文书生成、合规体检等辅助能力。
+
+**核心原则：严禁 AI 凭空编造法律条文。** 所有法律结论必须来自 RAG 检索到的法条原文；没有检索到对应法条就如实说明「未检索到相关法条依据」，每条建议都附带法条出处原文片段。
 
 ---
 
@@ -17,160 +17,199 @@ RAG检索到的法条原文，没有检索到对应法条就如实说明"未检�
 1. ❌ **永久禁止**编写、运行任何爬虫、网页抓取、HTTP 批量请求、并发访问、爆破、自动翻页、IP 轮换、代理抓取代码；
 2. ❌ **永久禁止**自动化访问、拉取、采集**国家法律法规数据库、各级人民政府、法院、司法等一切政府官方网站**；
 3. ✅ 法律文本**仅允许两种来源**：① 已经下载至本地的法律文本文件；② 从公开 GitHub 仓库下载的打包好的静态数据集（**仅下载仓库内已存在的文本文件，不运行仓库内任何爬虫脚本**）；
-4. 📌 入库方式唯二，且均只读取本地文件：① 管理员在知识库管理页面**手动上传**；② 导入 `knowledge_base/<类别>/` 下由人工放入的本地文件。
+4. 📌 入库方式唯二，且均只读取本地文件：① 管理员在知识库管理页面**手动上传**；② 导入 `knowledge_base/` 下由人工放入的本地文件。
 
 > 执行情况与全库安全审计结论详见 [`安全整改报告.md`](安全整改报告.md)。
 
 ---
 
-## ✨ 核心功能（五大业务模式）
+## ✨ 系统能力
 
-| 模式 | 功能 | 接口 |
+共 **40 个 REST 接口**，按模块划分：
+
+| 模块 | 数量 | 能力 |
 |---|---|---|
-| **A 合同审查** | 上传 pdf/docx/txt，自动识别合同类型，逐条三色标记【🟢对我方有利/⚪中性/🔴需警惕】，大白话解读 + 可直接复制的修改建议，公平性评分，六段式结构化报告，支持长合同分段审查、单条重审、报告导出 | `POST /api/review` |
-| **B 维权咨询** | 通俗案情定性、证据收集清单、协商→调解→投诉/仲裁→诉讼分步路线（材料+渠道）、公共法律服务资源（12348/法律援助/人民调解） | `POST /api/consult` |
-| **C 文书生成** | 起诉状/答辩状/借条/离职申请书等司法格式初稿，要素表单填写，条款附法条说明，导出 docx | `POST /api/draft` |
-| **D 合规体检** | 个人风险自查（银行卡出借/兼职/民间借贷）；企业高频合规风险清单 + 整改建议 | `POST /api/compliance` |
-| **E 普法问答** | 法条通俗科普：大白话解释 + 风险提示 + 实操建议 | `POST /api/qa` |
+| **合同审查** `review` | 8 | 单份 / 批量提交、任务列表与进度、完整报告、单条款重审、报告导出 docx、任务删除。异步执行，支持分段审查 |
+| **智能辅助** `assist` | 11 | 法律咨询（含记录）、文书生成与导出、合规体检（含报告）、工作台统计 |
+| **知识库** `kb` | 7 | 法条/文章检索（BM25 + 向量 + reranker 混合）、法条导入、重建索引、检索调试 |
+| **认证** `auth` | 7 | 注册（个人/企业）、登录、刷新、登出、改密、个人资料、当前用户 |
+| **系统** `system` | 7 | 健康检查、系统信息、性能指标、用户管理（列表/启停/角色/重置密码） |
 
-另有**知识库管理后台**（仅管理员）：文档上传入库、入库清单管理、检索调试面板、入库自检，可内嵌为主前端第 6 入口或独立端口启动。
+前端为 **Vue 3 单页应用**，12 个页面：工作台、合同审查提交、审查任务列表、审查结果、法律咨询、文书生成、合规体检、知识库、检索调试台、用户管理，以及登录、注册。
 
-## 🛡️ 核心防幻觉机制（硬性强制规则，已写进代码）
+### 审查报告包含什么
 
-1. **Guard校验Agent是必经环节**，任何输出不允许绕过（`multi_agents/guard_check_agent.py`，Router强制调用）；
-2. **没有RAG检索到法条证据，绝不输出确定性法律判断**；
-3. **禁止编造法律编号、编造法条内容**——Guard程序通道：法条编号不在检索证据池中→直接驳回；证据原文与检索原文字符重叠率过低→判定篡改；
-4. Guard驳回后**强制重新检索RAG再生成**，最多重试 2 次，仍不通过则降级为无结论安全答复；
-5. 合同审查另设**独立后置Guard**（`multi_agents/post_guard.py`）：纯程序化幻觉校验 + 逻辑冲突校验，不交给大模型自查；
-6. 输入安全过滤：拒绝处理教唆违法犯罪类输入；输出面向非专业用户，优先通俗表达。
+- 按条款逐条标记风险等级（🟢 有利 / ⚪ 中性 / 🔴 需警惕）与风险类型；
+- 每条结论附**法条原文证据**（法律名称 + 条号 + 原文片段），可溯源；
+- 大白话解读与可直接复制的修改建议；
+- 公平性评分、六段式结构化报告，支持导出 docx。
+
+### 核心防幻觉机制（已写进代码）
+
+1. **Guard 校验是必经环节**，任何输出不允许绕过（`multi_agents/guard_check_agent.py`，Router 强制调用）；
+2. **没有 RAG 检索到法条证据，绝不输出确定性法律判断**；
+3. **禁止编造法律编号、编造法条内容**——Guard 程序通道：法条编号不在检索证据池中直接驳回；证据原文与检索原文字符重叠率过低判定篡改；
+4. Guard 驳回后强制重新检索 RAG 再生成，最多重试 2 次，仍不通过则降级为无结论安全答复；
+5. 合同审查另设**独立后置 Guard**（`multi_agents/post_guard.py`）：纯程序化幻觉校验 + 逻辑冲突校验，不交给大模型自查；
+6. 登录失败 5 次锁定 15 分钟，令牌刷新一次性轮换，密码 bcrypt 哈希，接口 RBAC 角色门禁。
+
+---
 
 ## 🏗️ 架构
 
 ```
-用户输入 ──► 输入安全过滤 ──► Router Agent（识别模式A~E、统一RAG检索、分发任务）
-                                    │
-        ┌───────────┬───────────────┼───────────────┬──────────────┐
-        ▼           ▼               ▼               ▼              ▼
-   CivilAgent  LaborAgent    CriminalAgent  AdminCompliance   (模式C/E由
-   民商事Agent  劳动Agent      刑事风险Agent     合规Agent       Router直接驱动)
-        └───────────┴───────────────┼───────────────┴──────────────┘
-                                    ▼
-                          Guard Agent【最高优先级强制关卡】
-                     程序通道（编号比对+原文重叠率） + LLM复核通道
-                          驳回 → 重新RAG检索 → 重新生成
-                                    ▼
-                        Pydantic 结构化 JSON 输出（含证据溯源）
+Vue 3 前端 (5173)  ──axios──►  FastAPI 后端 (8000)  ──►  MySQL 8（16 张表）
+                                      │
+                          ┌───────────┼───────────┐
+                          ▼           ▼           ▼
+                     RAG 混合检索   缓存/令牌     Celery 任务队列
+                   (BM25+向量+rerank) (Redis/内存)  (可选，默认线程池回退)
+                          │
+                          ▼
+                  法条库 3239 条（民法典 1260 条）
 ```
 
-- **统一RAG知识库（仅一套，全部Agent复用）**：BM25(jieba) + 向量混合检索（加权分数融合），
-  ChromaDB 向量库 + BGE 嵌入 + Reranker 重排序；**严格单法条粒度切片**（一条法条=一个chunk，元数据齐全）；
-  检索证据全程留存，随输出返回供前端展示与Guard校验。依赖未安装时自动降级保证Demo可跑。
-- **模型无关**：LLM走OpenAI兼容接口，支持DeepSeek/Qwen等，环境变量一键切换；未配置key时自动进入离线演示模式。
-- **工程化**：审查结果缓存、全链路异常捕获（所有异常转用户可读提示）、日志大小轮换、性能并行优化、知识库写接口鉴权。
+- **三层分离**：前端 Vue + Vite，后端 FastAPI + SQLAlchemy 2.0 + Alembic，数据层 MySQL。
+- **RAG**：BM25（jieba）+ 向量混合检索加权融合；嵌入用本地 `bge-small-zh-v1.5`（512 维，离线权重），重排序用 bge-reranker；三级存储降级 Chroma → numpy 快照。口语化查询有 query_expand 映射（24 组）。
+- **防幻觉**：多 Agent（Router / 民商事 / 劳动 / 刑事 / 合规 / Guard）统一复用一套 RAG；证据全程留存随结果返回。
+- **模型无关**：LLM 走 OpenAI 兼容接口，支持 DeepSeek / Qwen，环境变量切换；未配置 key 时进入离线演示模式。
+- **异步任务**：审查提交走 Celery（配置了 broker 时）或线程池（默认），失败自动回退，链路一致。
+
+---
 
 ## 🧰 技术栈
 
 | 层 | 技术 |
 |---|---|
-| **后端框架** | FastAPI + Uvicorn（Pydantic v2 结构化输出） |
-| **前端** | Streamlit（业务页面 + 知识库管理后台） |
-| **大模型** | OpenAI 兼容接口（openai SDK），支持 DeepSeek / Qwen 等，环境变量一键切换；未配置时离线演示模式 |
-| **检索增强（RAG）** | BM25（jieba 分词）+ 向量检索加权混合融合；ChromaDB 向量库（可降级 FAISS/numpy）；BGE 系列嵌入（bge-m3 / bge-large-zh）+ bge-reranker 重排序 |
-| **文档解析** | python-docx、PyMuPDF（pdf）、pytesseract + Pillow（扫描件 OCR）、条款切分 |
-| **本地模型推理** | sentence-transformers（嵌入/Reranker 本地权重加载） |
-| **测试** | pytest 单元回归 + 冒烟测试脚本 + 消融实验（Guard 开关幻觉率对比） |
+| **后端** | Python 3.13、FastAPI、Uvicorn、Pydantic v2、SQLAlchemy 2.0、Alembic、PyMySQL |
+| **前端** | Vue 3、Vite、Element Plus、Pinia、Vue Router |
+| **数据库 / 缓存** | MySQL 8、Redis（可选，缺失自动降级内存缓存）、JWT 双令牌 + bcrypt |
+| **任务队列** | Celery 5.x（broker 缺失时线程池回退） |
+| **大模型** | OpenAI 兼容接口（DeepSeek / Qwen 等），未配置 key 时离线演示模式 |
+| **检索增强** | jieba + rank-bm25 + sentence-transformers（bge-small-zh-v1.5 / bge-reranker），numpy 向量快照 |
+| **文档处理** | python-docx、PyMuPDF、pytesseract + Pillow（扫描件 OCR） |
+| **测试** | pytest 102 项（后端全离线）、评测脚本 eval_rag / eval_review / eval_guard、压测脚本 loadtest |
 
 > 依赖红线：全项目**不引入任何爬虫/网页采集依赖**（详见 `requirements.txt` 头部注释）。
+
+---
 
 ## 📁 目录结构
 
 ```
 legal-agent-system/
-├── config.py                  # 全局配置（LLM/RAG/Guard参数，硬性规则注释）
-├── llm_client.py              # 模型无关LLM客户端（DeepSeek/Qwen等OpenAI兼容；离线降级）
-├── legal_rag/                 # 统一法律RAG模块（切片/嵌入/混合检索/知识库管理）
-├── multi_agents/              # 多智能体模块（Router/民商事/劳动/刑事/合规/Guard校验）
-├── document_parse/            # txt/md/docx/pdf解析 + OCR扫描件 + 条款切分
-├── api/                       # FastAPI接口层（5种业务模式 + 知识库管理路由）
-├── frontend/                  # Streamlit前端（业务页面 + 知识库管理后台）
-├── evaluation/                # 消融实验：开启/关闭Guard的幻觉率对比
-├── samples/                   # 样例合同、样例案情
-├── scripts/                   # 导入法条/自检/冒烟测试等脚本
-├── tests/                     # pytest 回归测试（全离线）
-├── test_contracts/            # 自测合同（8处指定风险）
-├── knowledge_base/            # 【人工导入区】放法律原文（民法典/劳动合同法/刑法等）
-├── docs/                      # 详细开发改造记录
-├── 安全整改报告.md            # 安全整改报告（爬虫下线清单/依赖红线/全库审计结论）
-└── data/                      # FAISS索引、BM25、法条分块JSON、ChromaDB（运行时生成，不入库）
+├── backend/                   # FastAPI 后端
+│   ├── app/                   #   api/v1 路由、services、models、core、tasks、rag
+│   ├── tests/                 #   pytest 回归测试（102 项）
+│   ├── scripts/               #   seed / 迁移 / 评测 / 压测脚本
+│   ├── alembic/               #   数据库迁移版本
+│   └── requirements.txt       #   后端依赖
+├── frontend-vue/              # Vue 3 前端（12 个页面）
+├── legal_rag/                 # 统一 RAG（切片 / 嵌入 / 混合检索 / 索引缓存）
+├── multi_agents/              # 多智能体（Router / 各领域 Agent / Guard）
+├── document_parse/            # txt/md/docx/pdf 解析 + OCR + 条款切分
+├── api/                       # 早期独立 API 层（保留兼容，主链路为 backend/app）
+├── frontend/                  # 早期 Streamlit 页面（保留历史，不再维护）
+├── knowledge_base/            # 【人工导入区】法律原文
+├── samples/                   # 样例合同与测试样本
+├── data/                      # 运行时数据（向量快照、BM25、上传件、报告），不入库
+├── docs/                      # 方案、改造记录、备份
+├── start-dev.bat              # 一键启动前后端（Windows）
+└── requirements.txt           # 早期根依赖（新部署以 backend/requirements.txt 为准）
 ```
+
+---
 
 ## 🚀 快速开始
 
-```bash
-cd legal-agent-system
-# 1. 安装依赖（最小集即可离线跑通）
-pip install -r requirements.txt
+### 前置条件
 
-# 2.（推荐）人工导入法律条文：将txt/docx/pdf放入 knowledge_base/ 后
-python scripts/import_laws.py
+- Windows + Python 3.13；Node.js 18+；
+- MySQL 8 运行在 `127.0.0.1:3306`，已创建数据库 `legal_review`（UTF-8mb4）；
+- 后端虚拟环境 `backend/.venv`、前端依赖 `frontend-vue/node_modules` 已安装。
 
-# 3.（可选）配置大模型：复制 .env.example → .env，填入
-#    LLM_API_KEY=sk-xxx
-#    LLM_BASE_URL=https://api.deepseek.com/v1
-#    LLM_MODEL=deepseek-chat
+### 一键启动（推荐）
 
-# 4. 冒烟测试（无需LLM/知识库即可跑通全流程）
-python scripts/run_demo.py
-
-# 5. 启动后端接口
-uvicorn api.main:app --reload --port 8000   # 文档 http://127.0.0.1:8000/docs
-
-# 6. 启动业务前端（普通用户）
-streamlit run frontend/app.py
-
-# 7.（可选）知识库管理后台（管理员专用，独立端口隔离）
-streamlit run frontend/kb_admin.py --server.port 8502
-
-# 8.（科研）消融实验：对比开启/关闭Guard的幻觉率
-python evaluation/hallucination_eval.py
+```bat
+:: 双击或在项目根目录执行
+start-dev.bat
 ```
 
-> 未配置 `LLM_API_KEY` 时系统自动进入**离线演示模式**，可完整跑通流程（不会调用任何大模型）。
+脚本会自动拉起两个窗口：后端 http://127.0.0.1:8000/docs 、前端 http://127.0.0.1:5173 ，并内置 bge-small 嵌入模型所需的环境变量。关闭对应窗口即停止服务。
+
+### 手动启动
+
+```bash
+# 1. 后端依赖
+cd backend
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+
+# 2. 建库迁移 + 灌种子数据（管理员账号）
+.venv\Scripts\python -m alembic upgrade head
+.venv\Scripts\python -m scripts.seed
+
+# 3. 启动后端（嵌入模型走本地权重，无需联网）
+set EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5
+set EMBED_DIM=512
+.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# 4. 另开一个终端启动前端
+cd frontend-vue
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+> **默认管理员账号**：用户名 `admin`，初始密码以 `backend/scripts/seed.py` 中的 `DEFAULT_ADMIN_PASSWORD` 常量为准（首次部署后可自行修改）。注册页支持个人 / 企业用户自助注册。
+
+> 未配置 `LLM_API_KEY` 时系统进入**离线演示模式**，流程可跑通但不会调用大模型；配置后走 OpenAI 兼容接口。
+
+---
 
 ## 📚 知识库入库
 
-- `knowledge_base/` 下按九大类别目录放置法律原文（民商事核心/劳动用工/刑事风险/行政合规/国企专项合规等），
-  分类标签自动映射主责Agent，检索支持按Agent域过滤，法条与Agent精准匹配、不串法条；
+- `knowledge_base/` 下按类别放置法律原文（民商事核心 / 劳动用工 / 刑事风险 / 行政合规 / 国企专项合规等），分类标签映射主责 Agent，检索按域过滤；
 - 每条法条绑定完整元数据：法律名称、法条编号、章节、修订版本、生效日期、status=现行有效、适用场景标签；
-- 自检自动剔除：重复条目、废止/被替代法律（内置旧法黑名单）、条号不完整条目，并输出缺失报告；
-- 人工导入格式示例：
+- 自检自动剔除重复条目、废止/被替代法律（内置旧法黑名单）、条号不完整条目，并输出缺失报告；
+- 导入格式示例：
 
 ```
 #法律名称=中华人民共和国劳动合同法 #修订=2012修正 #生效=2013-07-01
 【中华人民共和国劳动合同法 第十条】建立劳动关系，应当订立书面劳动合同。…
 ```
 
-**铁律**：只导入现行有效、未废止、最新修订版本的法律；脚本只做下载与切片，不生成、不改写任何法条内容。
+**铁律**：只导入现行有效、未废止、最新修订版本的法律；脚本只做切片与入库，不生成、不改写任何法条内容。
+
+---
 
 ## 🧪 测试与验证
 
 ```bash
-python -m pytest tests/ -q                    # 单元回归测试（12用例，全离线）
-python scripts/run_demo.py                    # 6个业务场景冒烟测试（含Guard拦截场景）
-python scripts/selftest_contract_review.py    # 合同审查自测（8处指定风险命中8/8）
-python scripts/kb_selfcheck.py                # 知识库入库自检 → data/入库自检报告.md
+cd backend
+.venv\Scripts\python.exe -m pytest -q              # 102 项单元 / 接口回归测试
+.venv\Scripts\python.exe -m scripts.eval_rag       # 检索消融（query_expand 开关）
+.venv\Scripts\python.exe -m scripts.eval_review    # 审查效果评测
+.venv\Scripts\python.exe -m scripts.eval_guard     # Guard 开关幻觉率对比
+.venv\Scripts\python.exe -m scripts.loadtest       # 并发压测
 ```
+
+评测说明：所用合同与标注为**自建合成语料**（12 份合同、113 个标注点），风险点人为植入且对应现行有效法条。因此评测测量的是「系统能否识别已植入的典型风险」这一受控条件下的召回能力，**不等同于真实合同分布下的泛化精度**。
+
+---
 
 ## 📖 详细文档
 
-- [`docs/开发改造记录.md`](docs/开发改造记录.md) —— 完整开发与改造记录（合同审查RAG改造、后置Guard、
-  长合同分段、Query改写、缓存、性能优化、全局参数与System Prompt记录等）
+- [`docs/A档优化方案.md`](docs/A档优化方案.md) —— README / 登录锁定 / 向量缓存三项优化方案
+- [`docs/开发改造记录.md`](docs/开发改造记录.md) —— 完整开发与改造记录
 - [`安全整改报告.md`](安全整改报告.md) —— 安全整改报告
 - [`性能诊断与优化方案选择_改造说明.md`](性能诊断与优化方案选择_改造说明.md) —— 性能优化说明
 - [`合同审查改造_交接说明.md`](合同审查改造_交接说明.md) —— 合同审查模块交接说明
 
+---
+
 ## ⚖️ 边界说明
 
-- 本原型只搭建完整可运行框架，**不生成任何法律原始文档素材**，`samples/` 为教学占位文本；
-  知识库由人工导入现行法律条文后，检索与Guard校验才有实际内容。
-- 刑事Agent只做风险提示，不做罪名认定；所有输出顶部/响应内均带免责声明。
+- 本系统只提供辅助参考，**不替代律师的专业判断**，所有输出顶部 / 响应内均带免责声明；
+- 刑事相关只做风险提示，不做罪名认定；
+- 知识库由人工导入现行法律条文后，检索与 Guard 校验才有实际内容；`samples/` 为合成测试样本，不构成真实合同；
+- 数据文件（`data/`）为运行时生成，不纳入版本管理。

@@ -96,6 +96,10 @@ KB_CHUNKS_PATH = BASE_DIR / "data" / "kb_chunks.json"       # 知识库管理页
 # BM25 关键词检索权重（【调高】关键词匹配优先于向量相似度，降低法条编号/术语召回缺失）
 BM25_WEIGHT = float(os.getenv("BM25_WEIGHT", "2.0"))
 VEC_WEIGHT = float(os.getenv("VEC_WEIGHT", "1.0"))
+
+# ---- 查询扩展与领域偏置（解决口语提问检索偏题，见 legal_rag/query_expand.py）----
+QUERY_EXPAND = os.getenv("QUERY_EXPAND", "1") not in {"0", "false", "False"}  # 置0可完全回退原行为
+DOMAIN_BONUS = float(os.getenv("DOMAIN_BONUS", "1.35"))  # 同领域法条在融合分上的乘数
 VECTOR_TOP_K = int(os.getenv("VECTOR_TOP_K", "10"))   # 向量单路召回条数
 # 检索日志：打印召回 chunk 列表，便于排查"搜不到法条"
 RETRIEVAL_LOG = os.getenv("RETRIEVAL_LOG", "1") not in {"0", "false", "False"}
