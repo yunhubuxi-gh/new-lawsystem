@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """真实库冒烟：只读接口。
 
-不写任何数据，只验证知识库接口能在真实 MySQL（15 部法律 / 3239 条法条）上正确返回。
+不写任何数据，只验证知识库接口能在真实 MySQL（129 部法律 / 10691 条法条）上正确返回。
 用法：.venv/Scripts/python.exe scripts/smoke_kb.py
 """
 from __future__ import annotations
