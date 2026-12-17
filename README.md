@@ -66,7 +66,7 @@ Vue 3 前端 (5173)  ──axios──►  FastAPI 后端 (8000)  ──►  MyS
                    (BM25+向量+rerank) (Redis/内存)  (可选，默认线程池回退)
                           │
                           ▼
-                  法条库 3239 条（民法典 1260 条）
+                  法条库 10691 条（民法典 1260 条）
 ```
 
 - **三层分离**：前端 Vue + Vite，后端 FastAPI + SQLAlchemy 2.0 + Alembic，数据层 MySQL。
@@ -88,7 +88,7 @@ Vue 3 前端 (5173)  ──axios──►  FastAPI 后端 (8000)  ──►  MyS
 | **大模型** | OpenAI 兼容接口（DeepSeek / Qwen 等），未配置 key 时离线演示模式 |
 | **检索增强** | jieba + rank-bm25 + sentence-transformers（bge-small-zh-v1.5 / bge-reranker），numpy 向量快照 |
 | **文档处理** | python-docx、PyMuPDF、pytesseract + Pillow（扫描件 OCR） |
-| **测试** | pytest 102 项（后端全离线）、评测脚本 eval_rag / eval_review / eval_guard、压测脚本 loadtest |
+| **测试** | pytest 118 项（后端全离线）、评测脚本 eval_rag / eval_review / eval_guard、压测脚本 loadtest |
 
 > 依赖红线：全项目**不引入任何爬虫/网页采集依赖**（详见 `requirements.txt` 头部注释）。
 
@@ -100,7 +100,7 @@ Vue 3 前端 (5173)  ──axios──►  FastAPI 后端 (8000)  ──►  MyS
 legal-agent-system/
 ├── backend/                   # FastAPI 后端
 │   ├── app/                   #   api/v1 路由、services、models、core、tasks、rag
-│   ├── tests/                 #   pytest 回归测试（102 项）
+│   ├── tests/                 #   pytest 回归测试（118 项）
 │   ├── scripts/               #   seed / 迁移 / 评测 / 压测脚本
 │   ├── alembic/               #   数据库迁移版本
 │   └── requirements.txt       #   后端依赖
@@ -186,7 +186,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ```bash
 cd backend
-.venv\Scripts\python.exe -m pytest -q              # 102 项单元 / 接口回归测试
+.venv\Scripts\python.exe -m pytest -q              # 118 项单元 / 接口回归测试
 .venv\Scripts\python.exe -m scripts.eval_rag       # 检索消融（query_expand 开关）
 .venv\Scripts\python.exe -m scripts.eval_review    # 审查效果评测
 .venv\Scripts\python.exe -m scripts.eval_guard     # Guard 开关幻觉率对比
